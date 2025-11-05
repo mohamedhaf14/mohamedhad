@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manipulation des Données Python 2025 - Cours Complet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .code-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(124, 58, 173, 0.1) 100%);
+            backdrop-filter: blur(10px);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .code-block {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .interactive-btn {
+            transition: all 0.3s ease;
+            transform: translateY(0);
+        }
+        
+        .interactive-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .section-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .section-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .python-highlight {
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+        
+        .syntax-highlight {
+            color: #4ecdc4;
+            font-weight: 500;
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulse-glow {
+            from { box-shadow: 0 0 20px rgba(37, 99, 235, 0.3); }
+            to { box-shadow: 0 0 30px rgba(37, 99, 235, 0.6); }
+        }
+        
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .nav-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+        
+        .data-viz {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 1rem 0;
+            color: white;
+        }
+        
+        .exercise-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 1rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 6px solid var(--primary);
+        }
+        
+        .summary-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 1rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .summary-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .comparison-table {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .comparison-table th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .comparison-table tr:hover {
+            background: #f8fafc;
+        }
+        
+        .year-badge {
+            background: linear-gradient(45deg, #f59e0b, #d97706);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-card">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fab fa-python text-3xl text-white"></i>
+                    <div>
+                        <h1 class="text-xl font-bold text-white">Python Data Manipulation</h1>
+                        <div class="year-badge text-xs">2025</div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="nav-dot active" onclick="scrollToSection('hero')"></div>
+                    <div class="nav-dot" onclick="scrollToSection('lambda')"></div>
+                    <div class="nav-dot" onclick="scrollToSection('structures')"></div>
+                    <div class="nav-dot" onclick="scrollToSection('exercises')"></div>
+                    <div class="nav-dot" onclick="scrollToSection('summary')"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center hero-bg pt-20">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <div class="floating-element mb-8">
+                <i class="fab fa-python text-8xl text-white mb-6"></i>
+            </div>
+            <h1 class="text-6xl font-bold text-white mb-6 leading-tight">
+                Manipulation des 
+                <span class="python-highlight">Données Python</span>
+                <br><span class="year-badge text-4xl">2025</span>
+            </h1>
+            <p class="text-xl text-gray-200 mb-8 max-w-3xl mx-auto leading-relaxed">
+                Maîtrisez les fonctions lambda et les structures de données Python avec un cours interactif et visuel 2025. 
+                Apprenez par la pratique avec des exemples concrets et des exercices guidés.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button onclick="scrollToSection('lambda')" class="interactive-btn bg-white text-gray-800 px-8 py-4 rounded-full font-semibold hover:bg-gray-100">
+                    <i class="fas fa-code mr-2"></i>
+                    Fonctions Lambda
+                </button>
+                <button onclick="scrollToSection('structures')" class="interactive-btn bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-gray-800">
+                    <i class="fas fa-database mr-2"></i>
+                    Structures de Données
+                </button>
+            </div>
+            
+            <!-- Animated Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="text-3xl font-bold text-white mb-2">4</div>
+                    <div class="text-gray-200">Structures de données</div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="text-3xl font-bold text-white mb-2">15+</div>
+                    <div class="text-gray-200">Exemples pratiques</div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="text-3xl font-bold text-white mb-2">100%</div>
+                    <div class="text-gray-200">Interactif</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lambda Functions Section -->
+    <section id="lambda" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16 section-reveal">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">
+                    <i class="fas fa-function text-blue-600 mr-3"></i>
+                    I. Manipulation des fonctions lambda 2025
+                </h2>
+            </div>
+
+            <!-- Definition -->
+            <div class="mb-16 section-reveal">
+                <div class="glass-card p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">
+                        <i class="fas fa-lightbulb text-yellow-500 mr-2"></i>
+                        1. Définition d'une function lambda
+                    </h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <p class="text-gray-700 mb-4 leading-relaxed">
+                                Les fonctions lambda sont comme des <span class="python-highlight">petites fonctions en Python</span>. Elles sont "anonymes", ce qui veut dire qu'elles n'ont pas de nom fixe. On les utilise pour faire des choses simples et rapides, sans écrire une fonction complète avec le mot "def". Elles sont pratiques pour des calculs courts ou pour passer une fonction à une autre fonction.
+                            </p>
+                            <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                                <h4 class="font-semibold text-blue-800 mb-2">Syntaxe de base :</h4>
+                                <div class="code-block code-font text-sm">
+                                    <span class="syntax-highlight">lambda</span> arguments: expression
+                                </div>
+                                <ul class="mt-3 text-sm text-blue-700 space-y-1">
+                                    <li><strong>arguments :</strong> les paramètres d'entrée (peuvent être plusieurs, séparés par des virgules)</li>
+                                    <li><strong>expression :</strong> une seule expression qui est évaluée et retournée</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="code-block code-font text-sm text-gray-300">
+                                <div class="text-green-400"># Fonction lambda simple</div>
+                                <div>f = <span class="python-highlight">lambda</span> x: x * 2</div>
+                                <div>print(f(5))  <span class="text-green-400"># Affiche: 10</span></div>
+                                <br>
+                                <div class="text-green-400"># Avec plusieurs arguments</div>
+                                <div>somme = <span class="python-highlight">lambda</span> a, b: a + b</div>
+                                <div>print(somme(3, 7))  <span class="text-green-400"># Affiche: 10</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Practical Uses -->
+            <div class="mb-16 section-reveal">
+                <div class="glass-card p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">
+                        <i class="fas fa-tools text-green-500 mr-2"></i>
+                        2. Les utilisations des fonctions lambda
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Map Example -->
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl">
+                            <h4 class="font-bold text-blue-800 mb-3">
+                                <i class="fas fa-map mr-2"></i>
+                                Utilisation avec map()
+                            </h4>
+                            <div class="code-block code-font text-xs text-gray-300 mb-3">
+                                <div class="text-green-400"># Fonction lambda avec map()</div>
+                                <div>nombres = [1, 2, 3, 4]</div>
+                                <div>carres = list(map(<span class="python-highlight">lambda</span> x: x**2, nombres))</div>
+                                <div>print(carres)</div>
+                                <div class="text-green-400"># [1, 4, 9, 16]</div>
+                            </div>
+                            <button onclick="runMapExample()" class="interactive-btn bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700">
+                                <i class="fas fa-play mr-1"></i>
+                                Exécuter
+                            </button>
+                        </div>
+
+                        <!-- Filter Example -->
+                        <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl">
+                            <h4 class="font-bold text-green-800 mb-3">
+                                <i class="fas fa-filter mr-2"></i>
+                                Utilisation avec filter()
+                            </h4>
+                            <div class="code-block code-font text-xs text-gray-300 mb-3">
+                                <div class="text-green-400"># Fonction lambda avec filter()</div>
+                                <div>nombres = [1, 2, 3, 4, 5, 6]</div>
+                                <div>pairs = list(filter(<span class="python-highlight">lambda</span> x: x % 2 == 0, nombres))</div>
+                                <div>print(pairs)</div>
+                                <div class="text-green-400"># [2, 4, 6]</div>
+                            </div>
+                            <button onclick="runFilterExample()" class="interactive-btn bg-green-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-green-700">
+                                <i class="fas fa-play mr-1"></i>
+                                Exécuter
+                            </button>
+                        </div>
+
+                        <!-- Sorted Example -->
+                        <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-xl">
+                            <h4 class="font-bold text-purple-800 mb-3">
+                                <i class="fas fa-sort mr-2"></i>
+                                Utilisation avec sorted()
+                            </h4>
+                            <div class="code-block code-font text-xs text-gray-300 mb-3">
+                                <div class="text-green-400"># Fonction lambda avec sorted()</div>
+                                <div>etudiants = [('Alice', 14), ('Bob', 12), ('Charlie', 13)]</div>
+                                <div>tries = sorted(etudiants, key=<span class="python-highlight">lambda</span> x: x[1])</div>
+                                <div>print(tries)</div>
+                                <div class="text-green-400"># [('Bob', 12), ('Charlie', 13), ('Alice', 14)]</div>
+                            </div>
+                            <button onclick="runSortedExample()" class="interactive-btn bg-purple-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-purple-700">
+                                <i class="fas fa-play mr-1"></i>
+                                Exécuter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exercises -->
+            <div class="section-reveal">
+                <div class="exercise-card">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">
+                        <i class="fas fa-code text-orange-600 mr-2"></i>
+                        3. Exercices d'application
+                    </h3>
+                    
+                    <div class="space-y-8">
+                        <!-- Exercise 1 -->
+                        <div class="bg-gray-50 p-6 rounded-xl">
+                            <h4 class="text-lg font-semibold text-gray-800 mb-3">
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-sm mr-2">Exercice 1</span>
+                                Carré d'un nombre
+                            </h4>
+                            <p class="text-gray-600 mb-4">Créez une fonction lambda qui retourne le carré d'un nombre. Appelez cette lambda avec le nombre 6 et affichez le résultat.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Votre code :</label>
+                                    <textarea id="ex1-code" class="w-full h-20 p-3 border border-gray-300 rounded-lg code-font text-sm" placeholder="carre = lambda x: x**2
+resultat = carre(6)
+print(resultat)  # Devrait afficher 36"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Résultat :</label>
+                                    <div id="ex1-result" class="w-full h-20 p-3 bg-gray-100 border border-gray-300 rounded-lg code-font text-sm flex items-center justify-center text-gray-500">
+                                        Cliquez sur "Vérifier" pour voir le résultat
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="checkExercise1()" class="interactive-btn bg-blue-600 text-white px-6 py-2 rounded-lg mt-4 hover:bg-blue-700">
+                                <i class="fas fa-check mr-2"></i>
+                                Vérifier
+                            </button>
+                            <div id="ex1-feedback" class="mt-3"></div>
+                        </div>
+
+                        <!-- Exercise 2 -->
+                        <div class="bg-gray-50 p-6 rounded-xl">
+                            <h4 class="text-lg font-semibold text-gray-800 mb-3">
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm mr-2">Exercice 2</span>
+                                Cubes avec map()
+                            </h4>
+                            <p class="text-gray-600 mb-4">À partir de la liste [1, 2, 3, 4, 5], utilisez map() et une lambda pour obtenir une liste des cubes de chaque nombre.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Votre code :</label>
+                                    <textarea id="ex2-code" class="w-full h-20 p-3 border border-gray-300 rounded-lg code-font text-sm" placeholder="nombres = [1, 2, 3, 4, 5]
+cubes = list(map(lambda x: x**3, nombres))
+print(cubes)  # Devrait afficher [1, 8, 27, 64, 125]"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Résultat :</label>
+                                    <div id="ex2-result" class="w-full h-20 p-3 bg-gray-100 border border-gray-300 rounded-lg code-font text-sm flex items-center justify-center text-gray-500">
+                                        Cliquez sur "Vérifier" pour voir le résultat
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="checkExercise2()" class="interactive-btn bg-green-600 text-white px-6 py-2 rounded-lg mt-4 hover:bg-green-700">
+                                <i class="fas fa-check mr-2"></i>
+                                Vérifier
+                            </button>
+                            <div id="ex2-feedback" class="mt-3"></div>
+                        </div>
+
+                        <!-- Exercise 3 -->
+                        <div class="bg-gray-50 p-6 rounded-xl">
+                            <h4 class="text-lg font-semibold text-gray-800 mb-3">
+                                <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-sm mr-2">Exercice 3</span>
+                                Nombres impairs avec filter()
+                            </h4>
+                            <p class="text-gray-600 mb-4">À partir de la liste [10, 15, 22, 33, 41, 50], utilisez filter() et une lambda pour ne garder que les nombres impairs.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Votre code :</label>
+                                    <textarea id="ex3-code" class="w-full h-20 p-3 border border-gray-300 rounded-lg code-font text-sm" placeholder="nombres = [10, 15, 22, 33, 41, 50]
+impairs = list(filter(lambda x: x % 2 != 0, nombres))
+print(impairs)  # Devrait afficher [15, 33, 41]"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Résultat :</label>
+                                    <div id="ex3-result" class="w-full h-20 p-3 bg-gray-100 border border-gray-300 rounded-lg code-font text-sm flex items-center justify-center text-gray-500">
+                                        Cliquez sur "Vérifier" pour voir le résultat
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="checkExercise3()" class="interactive-btn bg-purple-600 text-white px-6 py-2 rounded-lg mt-4 hover:bg-purple-700">
+                                <i class="fas fa-check mr-2"></i>
+                                Vérifier
+                            </button>
+                            <div id="ex3-feedback" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Structures Section -->
+    <section id="structures" class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16 section-reveal">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">
+                    <i class="fas fa-database text-purple-600 mr-3"></i>
+                    II. Listes, tuples, dictionnaires, ensembles (set) 2025
+                </h2>
+            </div>
+
+            <!-- Lists and Tuples -->
+            <div class="mb-16 section-reveal">
+                <div class="glass-card p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">
+                        <i class="fas fa-list text-blue-500 mr-2"></i>
+                        Listes et Tuples
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <!-- Lists -->
+                        <div class="bg-white p-6 rounded-xl border-2 border-blue-200">
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-list text-blue-600 text-2xl mr-3"></i>
+                                <h4 class="text-xl font-bold text-blue-800">Listes (list)</h4>
+                            </div>
+                            <p class="text-gray-700 mb-4">Une liste est une structure de données ordonnée et modifiable. Elle peut contenir des éléments de types différents (entiers, chaînes, flottants...).</p>
+                            <ul class="space-y-2 text-gray-700 mb-4">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span>Modifiables (mutables)</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span>Syntaxe avec <code class="bg-gray-200 px-2 py-1 rounded">[]</code></span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span>Supporte ajout/suppression</span>
+                                </li>
+                            </ul>
+                            <div class="code-block code-font text-xs text-gray-300">
+                                <div class="text-green-400"># Exemple 1 : liste de nombres</div>
+                                <div>nombres = [5, 10, 15, 20]</div>
+                                <br>
+                                <div class="text-green-400"># Exemple 2 : liste de types variés</div>
+                                <div>infos = ["Mina", 22, "Python"]</div>
+                                <br>
+                                <div class="text-green-400"># Exemple 3 : modification</div>
+                                <div>ma_liste = [10, "Bonjour", 3.5]</div>
+                                <div>ma_liste[0] = 20  <span class="text-green-400"># OK</span></div>
+                                <div>ma_liste.append("Python")</div>
+                            </div>
+                        </div>
+
+                        <!-- Tuples -->
+                        <div class="bg-white p-6 rounded-xl border-2 border-orange-200">
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-hashtag text-orange-600 text-2xl mr-3"></i>
+                                <h4 class="text-xl font-bold text-orange-800">Tuples (tuple)</h4>
+                            </div>
+                            <p class="text-gray-700 mb-4">Un tuple est une structure de données ordonnée mais non modifiable (immuable). Une fois créé, ses éléments ne peuvent pas être changés.</p>
+                            <ul class="space-y-2 text-gray-700 mb-4">
+                                <li class="flex items-center">
+                                    <i class="fas fa-times text-red-500 mr-2"></i>
+                                    <span>Non modifiables (immuable)</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span>Syntaxe avec <code class="bg-gray-200 px-2 py-1 rounded">()</code></span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-tachometer-alt text-blue-500 mr-2"></i>
+                                    <span>Plus rapides que les listes</span>
+                                </li>
+                            </ul>
+                            <div class="code-block code-font text-xs text-gray-300">
+                                <div class="text-green-400"># Exemple 1 : tuple de couleurs</div>
+                                <div>couleurs = ("Rouge", "Vert", "Bleu")</div>
+                                <br>
+                                <div class="text-green-400"># Exemple 2 : tuple mixte</div>
+                                <div>personne = ("Omar", 25, "Étudiant")</div>
+                                <br>
+                                <div class="text-green-400"># Exemple 3 : immutabilité</div>
+                                <div>mon_tuple = (10, "Bonjour", 3.5)</div>
+                                <div>mon_tuple[0] = 20  <span class="text-red-400"># Erreur!</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comparison Table -->
+                    <div class="comparison-table">
+                        <table class="w-full">
+                            <thead>
+                                <tr>
+                                    <th>Critère</th>
+                                    <th>Liste (list)</th>
+                                    <th>Tuple (tuple)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="font-semibold">Modifiable</td>
+                                    <td><span class="text-green-600">✅ Oui</span></td>
+                                    <td><span class="text-red-600">❌ Non</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold">Définition</td>
+                                    <td><code>[]</code></td>
+                                    <td><code>()</code></td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold">Type de données</td>
+                                    <td>Dynamique</td>
+                                    <td>Statique</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold">Performance</td>
+                                    <td>Plus lente</td>
+                                    <td>Plus rapide</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questions and Answers -->
+            <div class="mb-16 section-reveal">
+                <div class="summary-card">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">
+                        <i class="fas fa-question-circle text-yellow-500 mr-2"></i>
+                        Questions et Réponses 2025
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-blue-800 mb-2">🔹 Q1. Quelle est la différence principale entre une liste et un tuple ?</h4>
+                            <p class="text-blue-700"><strong>➡ Réponse :</strong> La liste est modifiable, le tuple non.</p>
+                        </div>
+                        
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-green-800 mb-2">🔹 Q2. Quelle syntaxe est correcte pour créer une liste ?</h4>
+                            <p class="text-green-700">
+                                a) (1, 2, 3)<br>
+                                b) [1, 2, 3]<br>
+                                <strong>➡ Réponse :</strong> b) [1, 2, 3]
+                            </p>
+                        </div>
+                        
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-purple-800 mb-2">🔹 Q3. Peut-on changer un élément dans un tuple après sa création ?</h4>
+                            <p class="text-purple-700"><strong>➡ Réponse :</strong> Non ❌, un tuple est immuable.</p>
+                        </div>
+                        
+                        <div class="bg-orange-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-orange-800 mb-2">🔹 Q4. Écris un exemple de liste contenant un nom, un âge et une ville.</h4>
+                            <p class="text-orange-700">
+                                <strong>➡ Réponse :</strong><br>
+                                <code class="bg-orange-200 px-2 py-1 rounded">personne = ["Ali", 19, "Casablanca"]</code>
+                            </p>
+                        </div>
+                        
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-red-800 mb-2">🔹 Q5. Écris un exemple de tuple représentant trois mois.</h4>
+                            <p class="text-red-700">
+                                <strong>➡ Réponse :</strong><br>
+                                <code class="bg-red-200 px-2 py-1 rounded">mois = ("Janvier", "Février", "Mars")</code>
+                            </p>
+                        </div>
+                        
+                        <div class="bg-indigo-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-indigo-800 mb-2">🔹 Q6. Quelle structure utiliserais-tu pour stocker des valeurs constantes ?</h4>
+                            <p class="text-indigo-700"><strong>➡ Réponse :</strong> Un tuple, car il est fixe et plus rapide.</p>
+                        </div>
+                        
+                        <div class="bg-pink-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-pink-800 mb-2">🔹 Q7. Pourquoi utiliser une liste ?</h4>
+                            <p class="text-pink-700"><strong>➡ Réponse :</strong> Car elle permet de modifier, ajouter ou supprimer des éléments facilement.</p>
+                        </div>
+                        
+                        <div class="bg-teal-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-teal-800 mb-2">🔹 Q8. Quelle est la différence de performance entre une liste et un tuple ?</h4>
+                            <p class="text-teal-700"><strong>➡ Réponse :</strong> Le tuple est plus rapide, car il ne peut pas être modifié.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dictionaries and Sets -->
+            <div class="mb-16 section-reveal">
+                <div class="glass-card p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">
+                        <i class="fas fa-book text-green-500 mr-2"></i>
+                        Dictionnaires et Ensembles
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Dictionaries -->
+                        <div class="bg-white p-6 rounded-xl border-2 border-green-200">
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-book text-green-600 text-2xl mr-3"></i>
+                                <h4 class="text-xl font-bold text-green-800">Dictionnaires (dict)</h4>
+                            </div>
+                            <p class="text-gray-700 mb-4">Un dictionnaire est une structure de données en Python qui permet de stocker des paires clé-valeur. Il est non ordonné (avant Python 3.7), modifiable, et n'autorise pas les doublons de clés.</p>
+                            <ul class="space-y-2 text-gray-700 mb-4">
+                                <li class="flex items-center">
+                                    <i class="fas fa-key text-yellow-500 mr-2"></i>
+                                    <span>Paires clé-valeur</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-search text-blue-500 mr-2"></i>
+                                    <span>Accès rapide par clé</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-edit text-green-500 mr-2"></i>
+                                    <span>Modifiables</span>
+                                </li>
+                            </ul>
+                            <div class="code-block code-font text-xs text-gray-300">
+                                <div class="text-green-400"># Création d'un dictionnaire</div>
+                                <div>personne = {</div>
+                                <div>    "nom": "Dupont",</div>
+                                <div>    "âge": 30,</div>
+                                <div>    "ville": "Paris"</div>
+                                <div>}</div>
+                                <br>
+                                <div class="text-green-400"># Accès à une valeur</div>
+                                <div>print(personne["nom"])  <span class="text-green-400"># Affiche: Dupont</span></div>
+                                <br>
+                                <div class="text-green-400"># Modification et ajout</div>
+                                <div>personne["âge"] = 31</div>
+                                <div>personne["profession"] = "Ingénieur"</div>
+                            </div>
+                        </div>
+
+                        <!-- Sets -->
+                        <div class="bg-white p-6 rounded-xl border-2 border-red-200">
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-set text-red-600 text-2xl mr-3"></i>
+                                <h4 class="text-xl font-bold text-red-800">Ensembles (set)</h4>
+                            </div>
+                            <p class="text-gray-700 mb-4">Un ensemble est une collection non ordonnée et non indexée d'éléments uniques. Il ne permet pas les doublons et est modifiable.</p>
+                            <ul class="space-y-2 text-gray-700 mb-4">
+                                <li class="flex items-center">
+                                    <i class="fas fa-ban text-red-500 mr-2"></i>
+                                    <span>Pas de doublons</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-random text-purple-500 mr-2"></i>
+                                    <span>Non ordonné</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-calculator text-blue-500 mr-2"></i>
+                                    <span>Opérations mathématiques</span>
+                                </li>
+                            </ul>
+                            <div class="code-block code-font text-xs text-gray-300">
+                                <div class="text-green-400"># Création d'un ensemble</div>
+                                <div>fruits = {"pomme", "banane", "orange"}</div>
+                                <br>
+                                <div class="text-green-400"># Opérations</div>
+                                <div>fruits.add("kiwi")</div>
+                                <div>fruits.remove("banane")</div>
+                                <div>print("pomme" in fruits)  <span class="text-green-400"># True</span></div>
+                                <br>
+                                <div class="text-green-400"># Opérations mathématiques</div>
+                                <div>A = {1, 2, 3, 4}</div>
+                                <div>B = {3, 4, 5, 6}</div>
+                                <div>print(A & B)  <span class="text-green-400"># Intersection: {3, 4}</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practical Exercises Section -->
+    <section id="exercises" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16 section-reveal">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">
+                    <i class="fas fa-code text-green-600 mr-3"></i>
+                    Exercices Pratiques 2025
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Testez vos connaissances avec des exercices pratiques sur les dictionnaires et les ensembles.
+                </p>
+            </div>
+
+            <!-- Dictionary Exercise -->
+            <div class="mb-16 section-reveal">
+                <div class="exercise-card">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">
+                        <i class="fas fa-book text-green-600 mr-2"></i>
+                        Exercice 1 : Manipulation d'un dictionnaire
+                    </h3>
+                    
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <p class="text-gray-600 mb-4">
+                            <strong>Consigne :</strong> Créez un dictionnaire représentant un étudiant avec les clés : "nom", "note_math", "note_physique". Calculez la moyenne des notes. Ajoutez une clé "moyenne" au dictionnaire.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Votre code :</label>
+                                <textarea id="ex4-code" class="w-full h-32 p-3 border border-gray-300 rounded-lg code-font text-sm" placeholder="# Créez le dictionnaire étudiant
+etudiant = {
+    &quot;nom&quot;: &quot;Dupont&quot;,
+    &quot;note_math&quot;: 15,
+    &quot;note_physique&quot;: 12
+}
+
+# Calculez la moyenne
+moyenne = (etudiant[&quot;note_math&quot;] + etudiant[&quot;note_physique&quot;]) / 2
+
+# Ajoutez la clé moyenne
+etudiant[&quot;moyenne&quot;] = moyenne
+
+# Affichez le résultat
+print(f&quot;Moyenne de {etudiant['nom']}: {moyenne}&quot;)  # Devrait afficher: Moyenne de Dupont: 13.5"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Résultat :</label>
+                                <div id="ex4-result" class="w-full h-32 p-3 bg-gray-100 border border-gray-300 rounded-lg code-font text-sm flex items-center justify-center text-gray-500">
+                                    Cliquez sur "Vérifier" pour voir le résultat
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="checkExercise4()" class="interactive-btn bg-green-600 text-white px-6 py-2 rounded-lg mt-4 hover:bg-green-700">
+                            <i class="fas fa-check mr-2"></i>
+                            Vérifier
+                        </button>
+                        <div id="ex4-feedback" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Set Exercise -->
+            <div class="section-reveal">
+                <div class="exercise-card">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">
+                        <i class="fas fa-set text-red-600 mr-2"></i>
+                        Exercice 2 : Opérations sur un ensemble
+                    </h3>
+                    
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <p class="text-gray-600 mb-4">
+                            <strong>Consigne :</strong> Créez deux ensembles A = {1, 2, 3, 4} et B = {3, 4, 5, 6}. Trouvez l'intersection (éléments communs), l'union (tous les éléments sans doublons), et la différence (éléments dans A mais pas dans B).
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Votre code :</label>
+                                <textarea id="ex5-code" class="w-full h-32 p-3 border border-gray-300 rounded-lg code-font text-sm" placeholder="# Créez les ensembles
+A = {1, 2, 3, 4}
+B = {3, 4, 5, 6}
+
+# Intersection (éléments communs)
+print(&quot;Intersection:&quot;, A &amp; B)  # ou A.intersection(B)
+# Devrait afficher: Intersection: {3, 4}
+
+# Union (tous les éléments sans doublons)
+print(&quot;Union:&quot;, A | B)  # ou A.union(B)
+# Devrait afficher: Union: {1, 2, 3, 4, 5, 6}
+
+# Différence (éléments dans A mais pas dans B)
+print(&quot;Différence:&quot;, A - B)  # ou A.difference(B)
+# Devrait afficher: Différence: {1, 2}"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Résultat :</label>
+                                <div id="ex5-result" class="w-full h-32 p-3 bg-gray-100 border border-gray-300 rounded-lg code-font text-sm flex items-center justify-center text-gray-500">
+                                    Cliquez sur "Vérifier" pour voir le résultat
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="checkExercise5()" class="interactive-btn bg-red-600 text-white px-6 py-2 rounded-lg mt-4 hover:bg-red-700">
+                            <i class="fas fa-check mr-2"></i>
+                            Vérifier
+                        </button>
+                        <div id="ex5-feedback" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summary Section -->
+    <section id="summary" class="py-20 bg-gradient-to-br from-blue-600 to-purple-700">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <div class="section-reveal">
+                <h2 class="text-4xl font-bold text-white mb-8">
+                    <i class="fas fa-graduation-cap mr-3"></i>
+                    Conclusion 2025
+                </h2>
+                <p class="text-xl text-gray-200 mb-12 max-w-3xl mx-auto">
+                    Les listes sont pour les données changeantes, et les tuples pour les données fixes. 
+                    Comprendre la différence rend le code plus clair et plus rapide en 2025.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <div class="glass-card p-6 rounded-2xl">
+                        <i class="fas fa-function text-4xl text-white mb-4"></i>
+                        <h3 class="text-xl font-bold text-white mb-2">Fonctions Lambda</h3>
+                        <p class="text-gray-200">Fonctions anonymes pour des opérations simples et rapides avec map(), filter(), sorted()</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl">
+                        <i class="fas fa-list text-4xl text-white mb-4"></i>
+                        <h3 class="text-xl font-bold text-white mb-2">Structures de Données</h3>
+                        <p class="text-gray-200">Listes modifiables, tuples immuables, dictionnaires clé-valeur, ensembles uniques</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl">
+                        <i class="fas fa-code text-4xl text-white mb-4"></i>
+                        <h3 class="text-xl font-bold text-white mb-2">Programmation Efficace</h3>
+                        <p class="text-gray-200">Choisissez la bonne structure pour des performances optimales et un code clair en 2025</p>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="scrollToSection('lambda')" class="interactive-btn bg-white text-gray-800 px-8 py-4 rounded-full font-semibold hover:bg-gray-100">
+                        <i class="fas fa-redo mr-2"></i>
+                        Revoir le cours
+                    </button>
+                    <button onclick="window.open('https://www.python.org/', '_blank')" class="interactive-btn bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-gray-800">
+                        <i class="fas fa-external-link-alt mr-2"></i>
+                        Documentation Python 2025
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <div class="flex items-center justify-center mb-4">
+                <i class="fab fa-python text-3xl mr-3"></i>
+                <span class="text-xl font-bold">Python Data Manipulation 2025</span>
+            </div>
+            <p class="text-gray-400">
+                © 2025 Cours interactif de Python. Conçu pour l'apprentissage visuel et pratique.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+            updateActiveNavDot(sectionId);
+        }
+
+        // Update active nav dot
+        function updateActiveNavDot(sectionId) {
+            document.querySelectorAll('.nav-dot').forEach(dot => {
+                dot.classList.remove('active');
+            });
+            
+            const sectionMap = {
+                'hero': 0,
+                'lambda': 1,
+                'structures': 2,
+                'exercises': 3,
+                'summary': 4
+            };
+            
+            const dotIndex = sectionMap[sectionId];
+            if (dotIndex !== undefined) {
+                document.querySelectorAll('.nav-dot')[dotIndex].classList.add('active');
+            }
+        }
+
+        // Intersection Observer for section reveal
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    
+                    // Update nav dots based on current section
+                    const sectionId = entry.target.id;
+                    if (sectionId) {
+                        updateActiveNavDot(sectionId);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.section-reveal').forEach(section => {
+                observer.observe(section);
+            });
+        });
+
+        // Lambda examples execution
+        function runMapExample() {
+            const nombres = [1, 2, 3, 4];
+            const carres = nombres.map(x => x ** 2);
+            alert(`Résultat: [${carres.join(', ')}]\n\nExplication: map() applique la fonction lambda (x²) à chaque élément de la liste [1, 2, 3, 4]`);
+        }
+
+        function runFilterExample() {
+            const nombres = [1, 2, 3, 4, 5, 6];
+            const pairs = nombres.filter(x => x % 2 === 0);
+            alert(`Résultat: [${pairs.join(', ')}]\n\nExplication: filter() garde seulement les éléments qui satisfont la condition (x % 2 == 0)`);
+        }
+
+        function runSortedExample() {
+            const etudiants = [['Alice', 14], ['Bob', 12], ['Charlie', 13]];
+            const tries = etudiants.sort((a, b) => a[1] - b[1]);
+            const result = tries.map(e => `(${e[0]}, ${e[1]})`).join(', ');
+            alert(`Résultat: [${result}]\n\nExplication: sorted() trie les étudiants par leur note (deuxième élément du tuple)`);
+        }
+
+        // Exercise checking functions
+        function checkExercise1() {
+            const code = document.getElementById('ex1-code').value;
+            const resultDiv = document.getElementById('ex1-result');
+            const feedbackDiv = document.getElementById('ex1-feedback');
+            
+            try {
+                // Simple evaluation for educational purposes
+                if (code.includes('lambda') && code.includes('x:') && (code.includes('**2') || code.includes('*')) && code.includes('6')) {
+                    const carre = x => x * x;
+                    const result = carre(6);
+                    resultDiv.innerHTML = `<div class="text-green-600 font-semibold">${result}</div>`;
+                    feedbackDiv.innerHTML = '<div class="text-green-600"><i class="fas fa-check mr-2"></i>Correct! La fonction lambda retourne bien 36 (6²). Vous avez bien compris la syntaxe des fonctions lambda!</div>';
+                } else {
+                    throw new Error('Syntaxe incorrecte');
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<div class="text-red-600">Erreur</div>';
+                feedbackDiv.innerHTML = '<div class="text-red-600"><i class="fas fa-times mr-2"></i>Essayez: carre = lambda x: x**2<br>Assurez-vous d\'utiliser **2 pour le carré et d\'appeler la fonction avec 6.</div>';
+            }
+        }
+
+        function checkExercise2() {
+            const code = document.getElementById('ex2-code').value;
+            const resultDiv = document.getElementById('ex2-result');
+            const feedbackDiv = document.getElementById('ex2-feedback');
+            
+            try {
+                if (code.includes('map') && code.includes('lambda') && code.includes('**3')) {
+                    const nombres = [1, 2, 3, 4, 5];
+                    const cubes = nombres.map(x => x ** 3);
+                    resultDiv.innerHTML = `<div class="text-green-600 font-semibold">[${cubes.join(', ')}]</div>`;
+                    feedbackDiv.innerHTML = '<div class="text-green-600"><i class="fas fa-check mr-2"></i>Excellent! Les cubes sont corrects. Vous avez bien utilisé map() avec une fonction lambda!</div>';
+                } else {
+                    throw new Error('Syntaxe incorrecte');
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<div class="text-red-600">Erreur</div>';
+                feedbackDiv.innerHTML = '<div class="text-red-600"><i class="fas fa-times mr-2"></i>Essayez: cubes = list(map(lambda x: x**3, nombres))<br>N\'oubliez pas **3 pour les cubes et list() pour convertir le résultat.</div>';
+            }
+        }
+
+        function checkExercise3() {
+            const code = document.getElementById('ex3-code').value;
+            const resultDiv = document.getElementById('ex3-result');
+            const feedbackDiv = document.getElementById('ex3-feedback');
+            
+            try {
+                if (code.includes('filter') && code.includes('lambda') && (code.includes('% 2 != 0') || code.includes('%2!='))) {
+                    const nombres = [10, 15, 22, 33, 41, 50];
+                    const impairs = nombres.filter(x => x % 2 !== 0);
+                    resultDiv.innerHTML = `<div class="text-green-600 font-semibold">[${impairs.join(', ')}]</div>`;
+                    feedbackDiv.innerHTML = '<div class="text-green-600"><i class="fas fa-check mr-2"></i>Parfait! Vous avez bien filtré les nombres impairs. filter() avec lambda fonctionne parfaitement!</div>';
+                } else {
+                    throw new Error('Syntaxe incorrecte');
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<div class="text-red-600">Erreur</div>';
+                feedbackDiv.innerHTML = '<div class="text-red-600"><i class="fas fa-times mr-2"></i>Essayez: impairs = list(filter(lambda x: x % 2 != 0, nombres))<br>Pour les nombres impairs, utilisez x % 2 != 0 (reste de la division différent de 0).</div>';
+            }
+        }
+
+        function checkExercise4() {
+            const code = document.getElementById('ex4-code').value;
+            const resultDiv = document.getElementById('ex4-result');
+            const feedbackDiv = document.getElementById('ex4-feedback');
+            
+            try {
+                if (code.includes('etudiant') && code.includes('moyenne') && (code.includes('note_math') || code.includes('note_physique'))) {
+                    const etudiant = {nom: "Dupont", note_math: 15, note_physique: 12};
+                    const moyenne = (etudiant.note_math + etudiant.note_physique) / 2;
+                    etudiant.moyenne = moyenne;
+                    resultDiv.innerHTML = `<div class="text-green-600 font-semibold">Moyenne de ${etudiant.nom}: ${moyenne}</div>`;
+                    feedbackDiv.innerHTML = '<div class="text-green-600"><i class="fas fa-check mr-2"></i>Bien joué! La moyenne est correctement calculée. Vous maîtrisez les dictionnaires Python!</div>';
+                } else {
+                    throw new Error('Syntaxe incorrecte');
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<div class="text-red-600">Erreur</div>';
+                feedbackDiv.innerHTML = '<div class="text-red-600"><i class="fas fa-times mr-2"></i>Vérifiez la syntaxe du dictionnaire et le calcul de la moyenne<br>Assurez-vous d\'utiliser etudiant["note_math"] et etudiant["note_physique"].</div>';
+            }
+        }
+
+        function checkExercise5() {
+            const code = document.getElementById('ex5-code').value;
+            const resultDiv = document.getElementById('ex5-result');
+            const feedbackDiv = document.getElementById('ex5-feedback');
+            
+            try {
+                if (code.includes('A & B') && code.includes('A | B') && code.includes('A - B')) {
+                    const A = new Set([1, 2, 3, 4]);
+                    const B = new Set([3, 4, 5, 6]);
+                    const intersection = Array.from(A.intersection(B));
+                    const union = Array.from(A.union(B));
+                    const difference = Array.from(A.difference(B));
+                    
+                    resultDiv.innerHTML = `
+                        <div class="text-green-600 font-semibold text-xs">
+                            Intersection: {${intersection.join(', ')}}<br>
+                            Union: {${union.join(', ')}}<br>
+                            Différence: {${difference.join(', ')}}
+                        </div>
+                    `;
+                    feedbackDiv.innerHTML = '<div class="text-green-600"><i class="fas fa-check mr-2"></i>Excellent! Vous maîtrisez les opérations sur les ensembles. & pour intersection, | pour union, - pour différence!</div>';
+                } else {
+                    throw new Error('Syntaxe incorrecte');
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<div class="text-red-600">Erreur</div>';
+                feedbackDiv.innerHTML = '<div class="text-red-600"><i class="fas fa-times mr-2"></i>Utilisez: A & B (intersection), A | B (union), A - B (différence)<br>Ou les méthodes: intersection(), union(), difference().</div>';
+            }
+        }
+
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate stats on scroll
+            const statsElements = document.querySelectorAll('.glass-card');
+            
+            const animateOnScroll = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'pulse-glow 2s ease-in-out';
+                    }
+                });
+            });
+            
+            statsElements.forEach(el => animateOnScroll.observe(el));
+        });
+    </script>
+</body>
+</html>
